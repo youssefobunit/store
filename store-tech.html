@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef4f8;
+        --ink: #0e1a22;
+        --muted: #5b6a76;
+        --accent: #1f8fff;
+        --accent-2: #14c6a4;
+        --card: #ffffff;
+        --line: #d1e0ea;
+        --shadow: 0 16px 40px rgba(12, 22, 31, 0.12);
+        --radius: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", sans-serif;
+        color: var(--ink);
+        background: linear-gradient(120deg, #f6fbff 0%, #eef4f8 100%);
+      }
+
+      header {
+        padding: 24px 6vw 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+
+      .nav {
+        display: flex;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .search {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+        min-width: 220px;
+        font-family: inherit;
+        background: #f8fcff;
+      }
+
+      .cart {
+        border: none;
+        background: linear-gradient(135deg, #1f8fff, #14c6a4);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .hero {
+        padding: 10px 6vw 18px;
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        align-items: center;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2rem, 3.4vw, 3rem);
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 720px;
+        line-height: 1.8;
+      }
+
+      .hero-media {
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero-img {
+        width: 100%;
+        height: 230px;
+        border-radius: var(--radius);
+        object-fit: cover;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .hero-strip img {
+        width: 100%;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      .store-layout {
+        padding: 12px 6vw 60px;
+        display: grid;
+        grid-template-columns: minmax(220px, 280px) 1fr;
+        gap: 20px;
+      }
+
+      .filters {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 14px;
+        align-self: start;
+        position: sticky;
+        top: 20px;
+        border: 1px solid var(--line);
+      }
+
+      .filters h3 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .filter-group label {
+        font-size: 0.85rem;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .filter-group select,
+      .filter-group input {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        font-family: inherit;
+      }
+
+      .filter-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .filter-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        background: #e9f4ff;
+        color: #1f6cbf;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+      }
+
+      .clear-btn {
+        border: 1px solid var(--line);
+        background: #f8fcff;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .products-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .sort {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-family: inherit;
+        background: #f8fcff;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-top: 16px;
+      }
+
+      .product-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 10px;
+        border: 1px solid var(--line);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .product-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .price {
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .old-price {
+        color: #9aa7b0;
+        text-decoration: line-through;
+        font-size: 0.85rem;
+      }
+
+      .badge {
+        background: #e7f7f3;
+        color: #148f79;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn {
+        flex: 1;
+        border: none;
+        padding: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .btn.primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn.ghost {
+        background: #edf3f8;
+        color: var(--ink);
+      }
+
+      footer {
+        background: #e6eef5;
+        padding: 28px 6vw 40px;
+        color: var(--muted);
+        display: grid;
+        gap: 10px;
+      }
+
+      @media (max-width: 960px) {
+        .store-layout {
+          grid-template-columns: 1fr;
+        }
+        .filters {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">NexTec Market</div>
+      <nav class="nav">
+        <span>Électronique</span>
+        <span>Maison</span>
+        <span>Mode</span>
+        <span>Alimentation</span>
+        <span>Sport</span>
+      </nav>
+      <div class="actions">
+        <input
+          id="searchInput"
+          class="search"
+          type="search"
+          placeholder="Rechercher un produit..."
+        />
+        <button class="cart">Panier (2)</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>La technologie qui simplifie votre quotidien</h1>
+        <p>
+          Des produits fiables, des comparaisons rapides et des filtres précis
+          pour choisir en toute confiance.
+        </p>
+      </div>
+      <div class="hero-media">
+        <img class="hero-img" src="product5.png" alt="Sélection tech" />
+        <div class="hero-strip">
+          <img src="product6.png" alt="Accessoires" />
+          <img src="product7.png" alt="Maison connectée" />
+          <img src="product8.png" alt="Style" />
+        </div>
+      </div>
+    </section>
+
+    <main class="store-layout">
+      <aside class="filters">
+        <h3>Filtres</h3>
+        <div class="filter-group">
+          <label>Catégorie</label>
+          <select id="categoryFilter">
+            <option value="all">Toutes les catégories</option>
+            <option value="electronics">Électronique</option>
+            <option value="fashion">Mode</option>
+            <option value="home">Maison</option>
+            <option value="food">Alimentation</option>
+            <option value="sports">Sport</option>
+            <option value="beauty">Beauté</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Prix maximum</label>
+          <input id="priceFilter" type="range" min="10" max="900" value="900" />
+          <div class="filter-row">
+            <span>Jusqu'à</span>
+            <span id="priceLabel">900$</span>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Note</label>
+          <select id="ratingFilter">
+            <option value="all">Toute note</option>
+            <option value="4.5">4,5 et plus</option>
+            <option value="4">4 et plus</option>
+            <option value="3.5">3,5 et plus</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>
+            <input id="stockFilter" type="checkbox" checked />
+            En stock uniquement
+          </label>
+        </div>
+        <div class="filter-actions">
+          <span class="chip">Livraison rapide</span>
+          <span class="chip">Promotions du jour</span>
+        </div>
+        <button id="clearFilters" class="clear-btn">Effacer les filtres</button>
+      </aside>
+
+      <section>
+        <div class="products-head">
+          <h3>Produits (21)</h3>
+          <select id="sortSelect" class="sort">
+            <option value="featured">Tri par défaut</option>
+            <option value="price-asc">Prix : du moins cher</option>
+            <option value="price-desc">Prix : du plus cher</option>
+            <option value="rating-desc">Mieux notés</option>
+          </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <article
+            class="product-card"
+            data-name="Smartphone Aurora X"
+            data-category="electronics"
+            data-price="799"
+            data-rating="4.8"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Smartphone Aurora X" />
+            <span class="badge">Nouveau</span>
+            <strong>Smartphone Aurora X</strong>
+            <div class="product-meta">
+              <span>Électronique</span>
+              <span>4.8</span>
+            </div>
+            <div>
+              <span class="price">799$</span>
+              <span class="old-price">870$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Casque Cloud Pro"
+            data-category="electronics"
+            data-price="219"
+            data-rating="4.6"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Casque Cloud Pro" />
+            <span class="badge">Best-seller</span>
+            <strong>Casque Cloud Pro</strong>
+            <div class="product-meta">
+              <span>Électronique</span>
+              <span>4.6</span>
+            </div>
+            <div>
+              <span class="price">219$</span>
+              <span class="old-price">260$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Montre Orbit"
+            data-category="electronics"
+            data-price="249"
+            data-rating="4.3"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Montre Orbit" />
+            <span class="badge">Offre spéciale</span>
+            <strong>Montre Orbit</strong>
+            <div class="product-meta">
+              <span>Électronique</span>
+              <span>4.3</span>
+            </div>
+            <div>
+              <span class="price">249$</span>
+              <span class="old-price">299$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Sac Minimal"
+            data-category="fashion"
+            data-price="98"
+            data-rating="4.5"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Sac Minimal" />
+            <span class="badge">Élégance quotidienne</span>
+            <strong>Sac Minimal</strong>
+            <div class="product-meta">
+              <span>Mode</span>
+              <span>4.5</span>
+            </div>
+            <div>
+              <span class="price">98$</span>
+              <span class="old-price">120$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Veste casual"
+            data-category="fashion"
+            data-price="145"
+            data-rating="4.2"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Veste casual" />
+            <span class="badge">Nouveauté</span>
+            <strong>Veste casual</strong>
+            <div class="product-meta">
+              <span>Mode</span>
+              <span>4.2</span>
+            </div>
+            <div>
+              <span class="price">145$</span>
+              <span class="old-price">170$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Chaussures Flex"
+            data-category="sports"
+            data-price="120"
+            data-rating="4.7"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Chaussures Flex" />
+            <span class="badge">Sport</span>
+            <strong>Chaussures Flex</strong>
+            <div class="product-meta">
+              <span>Sport</span>
+              <span>4.7</span>
+            </div>
+            <div>
+              <span class="price">120$</span>
+              <span class="old-price">150$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Bande de résistance"
+            data-category="sports"
+            data-price="38"
+            data-rating="4.1"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Bande de résistance" />
+            <span class="badge">Léger</span>
+            <strong>Bande de résistance</strong>
+            <div class="product-meta">
+              <span>Sport</span>
+              <span>4.1</span>
+            </div>
+            <div>
+              <span class="price">38$</span>
+              <span class="old-price">45$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Tente aventure"
+            data-category="sports"
+            data-price="210"
+            data-rating="4.4"
+            data-stock="false"
+          >
+            <img src="product1.png" alt="Tente aventure" />
+            <span class="badge">Rupture de stock</span>
+            <strong>Tente aventure</strong>
+            <div class="product-meta">
+              <span>Sport</span>
+              <span>4.4</span>
+            </div>
+            <div>
+              <span class="price">210$</span>
+              <span class="old-price">245$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Café éthiopien"
+            data-category="food"
+            data-price="28"
+            data-rating="4.6"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Café éthiopien" />
+            <span class="badge">Goût unique</span>
+            <strong>Café éthiopien</strong>
+            <div class="product-meta">
+              <span>Alimentation</span>
+              <span>4.6</span>
+            </div>
+            <div>
+              <span class="price">28$</span>
+              <span class="old-price">35$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Cookies au beurre"
+            data-category="food"
+            data-price="18"
+            data-rating="4.2"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Cookies au beurre" />
+            <span class="badge">Snack sucré</span>
+            <strong>Cookies au beurre</strong>
+            <div class="product-meta">
+              <span>Alimentation</span>
+              <span>4.2</span>
+            </div>
+            <div>
+              <span class="price">18$</span>
+              <span class="old-price">22$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Miel des montagnes"
+            data-category="food"
+            data-price="42"
+            data-rating="4.5"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Miel des montagnes" />
+            <span class="badge">Premium</span>
+            <strong>Miel des montagnes</strong>
+            <div class="product-meta">
+              <span>Alimentation</span>
+              <span>4.5</span>
+            </div>
+            <div>
+              <span class="price">42$</span>
+              <span class="old-price">50$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Suspension lumineuse"
+            data-category="home"
+            data-price="98"
+            data-rating="4.4"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Suspension lumineuse" />
+            <span class="badge">Maison</span>
+            <strong>Suspension lumineuse</strong>
+            <div class="product-meta">
+              <span>Maison</span>
+              <span>4.4</span>
+            </div>
+            <div>
+              <span class="price">98$</span>
+              <span class="old-price">120$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Tapis tissé"
+            data-category="home"
+            data-price="140"
+            data-rating="4.1"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Tapis tissé" />
+            <span class="badge">Chaleur</span>
+            <strong>Tapis tissé</strong>
+            <div class="product-meta">
+              <span>Maison</span>
+              <span>4.1</span>
+            </div>
+            <div>
+              <span class="price">140$</span>
+              <span class="old-price">165$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Coussin terracotta"
+            data-category="home"
+            data-price="45"
+            data-rating="4.0"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Coussin terracotta" />
+            <span class="badge">Détail</span>
+            <strong>Coussin terracotta</strong>
+            <div class="product-meta">
+              <span>Maison</span>
+              <span>4.0</span>
+            </div>
+            <div>
+              <span class="price">45$</span>
+              <span class="old-price">58$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Parfum Golden Night"
+            data-category="beauty"
+            data-price="132"
+            data-rating="4.7"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Parfum Golden Night" />
+            <span class="badge">Luxe</span>
+            <strong>Parfum Golden Night</strong>
+            <div class="product-meta">
+              <span>Beauté</span>
+              <span>4.7</span>
+            </div>
+            <div>
+              <span class="price">132$</span>
+              <span class="old-price">155$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Kit soin"
+            data-category="beauty"
+            data-price="88"
+            data-rating="4.3"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Kit soin" />
+            <span class="badge">Soin</span>
+            <strong>Kit soin</strong>
+            <div class="product-meta">
+              <span>Beauté</span>
+              <span>4.3</span>
+            </div>
+            <div>
+              <span class="price">88$</span>
+              <span class="old-price">105$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Robe de soirée"
+            data-category="fashion"
+            data-price="210"
+            data-rating="4.6"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Robe de soirée" />
+            <span class="badge">Soirée</span>
+            <strong>Robe de soirée</strong>
+            <div class="product-meta">
+              <span>Mode</span>
+              <span>4.6</span>
+            </div>
+            <div>
+              <span class="price">210$</span>
+              <span class="old-price">260$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Sac à dos voyage"
+            data-category="sports"
+            data-price="95"
+            data-rating="4.3"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Sac à dos voyage" />
+            <span class="badge">Voyage</span>
+            <strong>Sac à dos voyage</strong>
+            <div class="product-meta">
+              <span>Sport</span>
+              <span>4.3</span>
+            </div>
+            <div>
+              <span class="price">95$</span>
+              <span class="old-price">120$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Écouteurs compacts"
+            data-category="electronics"
+            data-price="65"
+            data-rating="3.9"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Écouteurs compacts" />
+            <span class="badge">Légers</span>
+            <strong>Écouteurs compacts</strong>
+            <div class="product-meta">
+              <span>Électronique</span>
+              <span>3.9</span>
+            </div>
+            <div>
+              <span class="price">65$</span>
+              <span class="old-price">80$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Brûleur d'encens"
+            data-category="home"
+            data-price="58"
+            data-rating="4.2"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Brûleur d'encens" />
+            <span class="badge">Aromatique</span>
+            <strong>Brûleur d'encens</strong>
+            <div class="product-meta">
+              <span>Maison</span>
+              <span>4.2</span>
+            </div>
+            <div>
+              <span class="price">58$</span>
+              <span class="old-price">70$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Huile d'olive premium"
+            data-category="food"
+            data-price="36"
+            data-rating="4.4"
+            data-stock="true"
+          >
+            <img src="product1.png" alt="Huile d'olive premium" />
+            <span class="badge">Naturel</span>
+            <strong>Huile d'olive premium</strong>
+            <div class="product-meta">
+              <span>Alimentation</span>
+              <span>4.4</span>
+            </div>
+            <div>
+              <span class="price">36$</span>
+              <span class="old-price">44$</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn primary">Ajouter au panier</button>
+              <button class="btn ghost">Détails</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>NexTec Market</strong>
+      <span>Livraison rapide et support tech réactif.</span>
+      <span>Paiement sécurisé et suivi intelligent.</span>
+    </footer>
+    <script>
+      const categoryFilter = document.getElementById("categoryFilter");
+      const priceFilter = document.getElementById("priceFilter");
+      const ratingFilter = document.getElementById("ratingFilter");
+      const stockFilter = document.getElementById("stockFilter");
+      const searchInput = document.getElementById("searchInput");
+      const priceLabel = document.getElementById("priceLabel");
+      const sortSelect = document.getElementById("sortSelect");
+      const clearFilters = document.getElementById("clearFilters");
+      const grid = document.getElementById("productsGrid");
+
+      const cards = Array.from(document.querySelectorAll(".product-card"));
+
+      function applyFilters() {
+        const category = categoryFilter.value;
+        const maxPrice = Number(priceFilter.value);
+        const minRating =
+          ratingFilter.value === "all" ? 0 : Number(ratingFilter.value);
+        const inStockOnly = stockFilter.checked;
+        const query = searchInput.value.trim();
+
+        priceLabel.textContent = `${maxPrice}$`;
+
+        cards.forEach((card) => {
+          const cardCategory = card.dataset.category;
+          const cardPrice = Number(card.dataset.price);
+          const cardRating = Number(card.dataset.rating);
+          const cardStock = card.dataset.stock === "true";
+          const cardName = card.dataset.name;
+
+          const matchesCategory = category === "all" || cardCategory === category;
+          const matchesPrice = cardPrice <= maxPrice;
+          const matchesRating = cardRating >= minRating;
+          const matchesStock = !inStockOnly || cardStock;
+          const matchesSearch =
+            query.length === 0 || cardName.toLowerCase().includes(query.toLowerCase());
+
+          const shouldShow =
+            matchesCategory && matchesPrice && matchesRating && matchesStock && matchesSearch;
+          card.style.display = shouldShow ? "grid" : "none";
+        });
+      }
+
+      function applySort() {
+        const value = sortSelect.value;
+        const sorted = [...cards];
+
+        if (value === "price-asc") {
+          sorted.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
+        } else if (value === "price-desc") {
+          sorted.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
+        } else if (value === "rating-desc") {
+          sorted.sort((a, b) => Number(b.dataset.rating) - Number(a.dataset.rating));
+        }
+
+        sorted.forEach((card) => grid.appendChild(card));
+      }
+
+      function resetFilters() {
+        categoryFilter.value = "all";
+        priceFilter.value = "900";
+        ratingFilter.value = "all";
+        stockFilter.checked = true;
+        searchInput.value = "";
+        sortSelect.value = "featured";
+        applyFilters();
+        applySort();
+      }
+
+      categoryFilter.addEventListener("change", applyFilters);
+      priceFilter.addEventListener("input", applyFilters);
+      ratingFilter.addEventListener("change", applyFilters);
+      stockFilter.addEventListener("change", applyFilters);
+      searchInput.addEventListener("input", applyFilters);
+      sortSelect.addEventListener("change", applySort);
+      clearFilters.addEventListener("click", resetFilters);
+
+      applyFilters();
+    </script>
+  </body>
+</html>
+
+
